@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Office | SKMC Consulting</title>
+  <meta name="description" content="The SKMC office. Somebody is always on shift. Most of them have fur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Barlow:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void: #05060e; --night: #080a18; --pre-dawn: #1a1020; --ember: #4a1e14;
+      --horizon: #b04825; --solar: #e8843a; --star-white: #e8e6ff;
+      --muted: rgba(200, 190, 220, 0.55); --faint: rgba(180, 170, 200, 0.3);
+      --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Barlow', system-ui, sans-serif;
+    }
+    body { background: var(--void); color: var(--star-white); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+    a { color: inherit; }
+
+    nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 28px clamp(16px, 5vw, 48px); display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo, .nav-link { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; transition: color .3s; }
+    .nav-logo { color: var(--muted); }
+    .nav-link { color: var(--faint); }
+    .nav-link:hover, .nav-logo:hover { color: var(--star-white); }
+
+    /* the sky: stars up top, angels among them */
+    .sky { position: relative; padding: 120px clamp(16px, 5vw, 48px) 40px; text-align: center; background: linear-gradient(var(--void), var(--night) 70%, var(--pre-dawn)); overflow: hidden; }
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--star-white); animation: twinkle 4s ease-in-out infinite; }
+    .eyebrow { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--faint); margin-bottom: 24px; }
+    h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 7vw, 76px); line-height: 1.05; letter-spacing: -.01em; }
+    .sub { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin-top: 16px; }
+    h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; }
+    .memorial { margin-top: 88px; position: relative; }
+    .memorial p { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); margin: 10px auto 0; max-width: 46ch; text-wrap: balance; }
+    .angels { display: flex; justify-content: center; gap: 8px clamp(12px, 3vw, 40px); margin-top: 24px; position: relative; }
+
+    /* the office: dawn on the horizon, the crew on the floor */
+    .office { position: relative; padding: 48px clamp(12px, 4vw, 48px) 0; background: linear-gradient(var(--pre-dawn), var(--ember) 70%, #8a3a1e); text-align: center; border-bottom: 2px solid #b04825; }
+    .office h2 { margin-bottom: 6px; }
+    .office .note { color: var(--muted); font-size: 15px; }
+    .floor { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; max-width: 1100px; margin: 28px auto 0; padding-bottom: 40px; }
+    .spot { flex: 0 0 calc(100% / 7); display: grid; justify-items: center; gap: 4px; padding: 0 4px; }
+    .spot svg { width: 100%; max-width: 132px; height: auto; overflow: visible; }
+    .angels .spot { flex: 0 0 min(150px, 30%); }
+    .name { font-family: var(--serif); font-size: 19px; line-height: 1.1; }
+    .role { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+
+    .door { padding: 72px clamp(16px, 5vw, 48px) 88px; text-align: center; background: linear-gradient(#2a140f, #1a0d0a); }
+    .door p { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); max-width: 44ch; margin: 0 auto 28px; }
+    .btn { display: inline-block; padding: 14px 28px; border: 1px solid rgba(232, 132, 58, .55); color: var(--solar); text-decoration: none; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; transition: background .3s, color .3s; }
+    .btn:hover, .btn:focus-visible { background: var(--solar); color: var(--void); outline: none; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 28px clamp(16px, 5vw, 48px); background: #1a0d0a; border-top: 1px solid rgba(255, 255, 255, .06); }
+    footer span, footer a { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
+
+    @media (max-width: 760px) { .spot { flex-basis: calc(100% / 3); } }
+    @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+
+    /* ── pet sprites: same art as SKMC HQ ── */
+    .pet * { transform-box: fill-box; }
+    .pet .who, .pet .head, .pet .bod { transform-origin: 50% 100%; }
+    .pet .al { transform-origin: 70% 10%; } .pet .ar { transform-origin: 30% 10%; }
+    .pet .ec, .pet .fx { display: none; }
+    .pet .eo { transform-origin: 50% 50%; animation: blink 4.5s infinite; }
+    .pet .mo { transform-origin: 50% 0; }
+    .sleep .eo { display: none; } .sleep .ec { display: inline; }
+    .sleep .head { animation: nod 3.2s ease-in-out infinite; }
+    .sleep .bod { animation: breathe 3.2s ease-in-out infinite; }
+    .sleep .fx-z { display: inline; }
+    .fx-z text { animation: zz 3s linear infinite; opacity: 0; }
+    .fx-z text:nth-child(2) { animation-delay: 1s; } .fx-z text:nth-child(3) { animation-delay: 2s; }
+    .work .fx-lap { display: inline; }
+    .work .al { animation: typeL .32s steps(2) infinite; }
+    .work .ar { animation: typeR .32s steps(2) infinite .16s; }
+    .work .head { animation: bob 1.3s ease-in-out infinite; }
+    .stuck .fx-q { display: inline; }
+    .stuck .ar { animation: scratch .5s ease-in-out infinite alternate; }
+    .stuck .head { animation: tilt 2.4s ease-in-out infinite; }
+    .fx-q text { animation: bob 1.2s ease-in-out infinite; }
+    .ship .who { animation: hop .7s cubic-bezier(.3, 0, .4, 1) infinite; }
+    .ship .al { transform: rotate(155deg); } .ship .ar { transform: rotate(-155deg); }
+    .ship .fx-s { display: inline; }
+    .fx-s path { transform-origin: 50% 50%; animation: spark .7s ease-out infinite; }
+    .fx-s path:nth-child(2) { animation-delay: .35s; }
+    .talk .mo { animation: yap .22s steps(2) infinite; }
+    .talk .head { animation: bob .9s ease-in-out infinite; }
+    .angel .fx-w, .angel .fx-h, .angel .fx-c { display: inline; }
+    .angel .eo, .angel .sh, .angel .hat { display: none; } .angel .ec { display: inline; }
+    .angel .who { animation: float 4.5s ease-in-out infinite; }
+    .angel .wl { transform-origin: 100% 40%; animation: flapL 2.6s ease-in-out infinite; }
+    .angel .wr { transform-origin: 0 40%; animation: flapR 2.6s ease-in-out infinite; }
+    .angel .fx-h { animation: glow 3s ease-in-out infinite; }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    @keyframes nod { 0%, 100% { transform: rotate(-7deg) translateY(3px); } 50% { transform: rotate(-4deg) translateY(5px); } }
+    @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.05); } }
+    @keyframes zz { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px) scale(1.2); } }
+    @keyframes typeL { 0% { transform: rotate(-38deg); } 100% { transform: rotate(-30deg) translateY(-2px); } }
+    @keyframes typeR { 0% { transform: rotate(38deg); } 100% { transform: rotate(30deg) translateY(-2px); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+    @keyframes scratch { 0% { transform: rotate(-150deg); } 100% { transform: rotate(-165deg); } }
+    @keyframes tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 45% { transform: translateY(-14px) scale(.97, 1.03); } }
+    @keyframes spark { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+    @keyframes yap { 0% { transform: scaleY(1); } 100% { transform: scaleY(3); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes flapL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
+    @keyframes flapR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
+    @keyframes glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pet *, .stars i { animation: none !important; } .sleep .fx-z text { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">SKMC</a>
+    <a href="https://hq.skmcconsulting.com" class="nav-link">Staff entrance</a>
+  </nav>
+
+  <section class="sky" aria-label="The office">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="eyebrow">the office</div>
+    <h1>Somebody is always on shift.</h1>
+    <p class="sub">Meet the crew. Most of them have fur.</p>
+
+    <div class="memorial">
+      <h2>Watching over the crew</h2>
+      <p>In loving memory of Moses, Papa Shazam, Mama Khalee, Kenzo, Yen and Sherlock.</p>
+      <div class="angels" id="angels"></div>
+    </div>
+  </section>
+
+  <section class="office" aria-label="The office floor">
+    <h2>On the floor</h2>
+    <p class="note">Asleep, typing, stuck, celebrating. Like any office.</p>
+    <div class="floor" id="floor"></div>
+  </section>
+
+  <section class="door">
+    <p>The real board lives behind this door. Staff only.</p>
+    <a class="btn" href="https://hq.skmcconsulting.com">Staff entrance</a>
+  </section>
+
+  <footer>
+    <a href="/">SKMC Consulting</a>
+    <span>skmcconsulting.com</span>
+  </footer>
+
+  <script>
+  {
+    const PETS = [
+      { n: "Moses", role: "Guardian angel", angel: 1, lid: "#a8a29e", fur: "#2b2420", dark: "#16110f", light: "#3b322c", eye: "#c9da4a", nose: "#5a4440", ears: "cat", lynx: 1, tufts: 1 },
+      { n: "Papa Shazam", role: "Papa", angel: 1, fur: "#e8862f", dark: "#b65a16", light: "#fbe8d2", eye: "#9aa83a", nose: "#f29aa3", ears: "cat", tufts: 1, stripes: 1, muzzle: 1, scale: 1.08 },
+      { n: "Mama Khalee", role: "Mama", angel: 1, lid: "#a8a29e", fur: "#202026", dark: "#0f0f12", light: "#f7f5f0", eye: "#c6d84a", nose: "#f2a7b0", ears: "cat", blaze: 1, chest: 1, collar: 1 },
+      { n: "Kimchi", role: "Retriever", fur: "#d9a04a", dark: "#b57d2e", light: "#f1cf8f", eye: "#3a2412", nose: "#1d1612", ears: "dog", muzzle: 1, tongue: 1 },
+      { n: "Bluey", role: "Guardian", fur: "#f6f4ee", dark: "#dcd8cf", light: "#ffffff", eye: "#4f9be8", nose: "#f2a2ab", ears: "none", bandana: 1 },
+      { n: "Shadow", role: "Backend", fur: "#f5f1ea", dark: "#d9d2c6", light: "#ffffff", eye: "#b7c24a", nose: "#e9a0a8", ears: "cat", earC: "#3a2e27", tufts: 1, cap: "#3a2e27", capS: "#6e5646", backPatch: "#26211e", chest: 1 },
+      { n: "Goya", role: "Client care", lid: "#a8a29e", fur: "#3a2a22", dark: "#1e1612", light: "#c27a35", eye: "#d6a43a", nose: "#8a5a4a", ears: "cat", tufts: 1, tortie: 1 },
+      { n: "Sheldon", role: "Architect", fur: "#7f6c55", dark: "#2e251d", light: "#d9c9ae", eye: "#c7b24a", nose: "#c98a86", ears: "cat", stripes: 1, muzzle: 1 },
+      { n: "Kiwi", role: "Tester", fur: "#ede7dd", dark: "#bba892", light: "#ffffff", eye: "#7c6f4c", nose: "#e9a3a8", ears: "cat", tufts: 1, stripes: 1 },
+      { n: "Santa Cat", role: "Red team", lid: "#a8a29e", fur: "#5e4532", dark: "#2a1d15", light: "#c99559", eye: "#c9a13c", nose: "#9a6a5a", ears: "cat", tufts: 1, tortie: 1 },
+      { n: "Sitti", role: "Crew", fur: "#e7b47d", dark: "#c88a4e", light: "#f7e2c6", eye: "#b6a83a", nose: "#ee9fa4", ears: "cat", stripes: 1, muzzle: 1, scale: .92 },
+      { n: "Mini Me", role: "Crew", lid: "#a8a29e", fur: "#1b1b20", dark: "#0c0c0e", light: "#2d2d35", eye: "#e3b53a", nose: "#3b3036", ears: "cat", tufts: 1 },
+      { n: "Rumi", role: "Crew", lid: "#a8a29e", fur: "#1f1f24", dark: "#121215", light: "#f7f5f0", eye: "#9fc23a", nose: "#f2a7b0", ears: "cat", lower: 1, chest: 1 },
+      { n: "Yang", role: "Crew", fur: "#f3efe8", dark: "#d8d0c4", light: "#ffffff", eye: "#a9b448", nose: "#d9969c", ears: "cat", earC: "#7b7064", cap: "#7b7064", capS: "#4a423a", capPatch: "#d98b45", backPatch: "#7b7064", chest: 1, tufts: 1 },
+      { n: "Yin", role: "Crew", lid: "#a8a29e", fur: "#8a7358", dark: "#3a2c20", light: "#e0a060", eye: "#8f6c3a", nose: "#b07a6a", ears: "cat", tufts: 1, stripes: 1, muzzle: 1 },
+      { n: "Ali", role: "Crew", fur: "#f6f3ee", dark: "#d9d3c9", light: "#ffffff", eye: "#c3b13f", nose: "#e8a0a6", ears: "cat", earC: "#1c1c20", tufts: 1, cap: "#1c1c20", capS: "#1c1c20", backPatch: "#1c1c20", chest: 1 }
+    ];
+    // Poses on the public page are for fun; the real board is behind the staff door.
+    const POSES = ["sleep", "sleep", "work", "work", "work", "talk", "stuck", "ship"];
+    const START = ["work", "sleep", "work", "talk", "sleep", "stuck", "sleep", "work", "sleep", "ship", "talk", "sleep", "work"];
+
+    const r = (x, y, w, h, f, rx = 0, c = "") => `<rect ${c ? `class="${c}" ` : ""}x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+    const pet = (p, state) => {
+      let ears = "";
+      if (p.ears === "cat") ears = `<path d="M24 24 L29 3 L44 17Z" fill="${p.earC || p.fur}"/><path d="M28 19 L30 9 L38 16Z" fill="${p.nose}"/><path d="M56 17 L71 3 L76 24Z" fill="${p.earC || p.fur}"/><path d="M62 16 L70 9 L72 19Z" fill="${p.nose}"/>`;
+      if (p.ears === "dog") ears = r(14, 20, 12, 30, p.dark, 5) + r(74, 20, 12, 30, p.dark, 5);
+      const lynx = p.lynx ? `<path d="M27 6 L28 -4 L31 5Z" fill="${p.fur}"/><path d="M69 5 L72 -4 L73 6Z" fill="${p.fur}"/>` : "";
+      const tufts = p.tufts ? `<path d="M22 46 L13 56 L25 60Z" fill="${p.fur}"/><path d="M78 46 L87 56 L75 60Z" fill="${p.fur}"/>` : "";
+      const stripes = p.stripes ? r(44, 16, 3, 9, p.dark, 1) + r(49, 15, 3, 10, p.dark, 1) + r(54, 16, 3, 9, p.dark, 1) + r(23, 32, 6, 2, p.dark) + r(71, 32, 6, 2, p.dark) : "";
+      const tortie = p.tortie ? r(26, 18, 16, 12, p.light, 4) + r(60, 40, 14, 12, "#8a4b22", 4) + r(52, 18, 10, 8, "#7a4a2a", 3) : "";
+      const cap = p.cap ? `<path d="M22 24 Q22 14 32 14 H68 Q78 14 78 24 V38 Q66 32 58 40 L50 34 L42 40 Q34 32 22 38Z" fill="${p.cap}"/>` + r(30, 18, 3, 8, p.capS, 1) + r(36, 16, 3, 9, p.capS, 1) + r(61, 16, 3, 9, p.capS, 1) + r(67, 18, 3, 8, p.capS, 1) + r(47, 15, 6, 10, p.capS, 2) + (p.capPatch ? r(24, 16, 22, 14, p.capPatch, 6) + `<path d="M24 24 L29 3 L44 17Z" fill="${p.capPatch}"/>` : "") : "";
+      const lower = p.lower ? `<path d="M22 44 Q34 36 42 42 L50 38 L58 42 Q66 36 78 44 V54 Q78 64 68 64 H32 Q22 64 22 54Z" fill="${p.light}"/>` : "";
+      const blaze = p.blaze ? `<path d="M47 20 L53 20 L63 50 L37 50Z" fill="${p.light}"/>` : "";
+      const muzzle = (p.muzzle || p.blaze) ? r(37, 44, 26, 15, p.light, 6) : "";
+      const eye = x => `<g class="eo">${r(x, 31, 9, 11, p.eye, 2)}${r(x + 3, 33, 4, 8, "#111", 1)}${r(x + 5, 33, 2, 2, "#fff")}</g><path class="ec" d="M${x} 37 q4.5 4 9 0" stroke="${p.lid || "#2a1d14"}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      const tongue = p.tongue ? r(46, 55, 8, 7, "#ef6f8a", 3) : "";
+      const collar = p.collar ? r(34, 63, 32, 4, "#dc2626", 2) + `<circle cx="50" cy="69" r="3" fill="#fbbf24"/>` : "";
+      const bandana = p.bandana ? `<path d="M33 63 L67 63 L50 78Z" fill="#38bdf8"/>` : "";
+      const chest = (p.chest || p.ears === "dog") ? r(41, 66, 18, 20, p.light, 5) : "";
+      const bodyStripes = p.stripes ? r(32, 72, 8, 3, p.dark) + r(60, 72, 8, 3, p.dark) + r(32, 80, 8, 3, p.dark) + r(60, 80, 8, 3, p.dark) : "";
+      const bodyPatch = p.backPatch ? r(52, 62, 18, 22, p.backPatch, 6) + r(30, 62, 10, 10, p.cap || p.backPatch, 4) : "";
+      const bodyTortie = p.tortie ? r(31, 70, 14, 10, p.light, 3) + r(55, 78, 12, 9, "#8a4b22", 3) : "";
+      return `<svg class="pet ${state}" viewBox="0 -8 100 124" role="img" aria-label="${p.n}">
+<ellipse class="sh" cx="50" cy="108" rx="26" ry="4" fill="#000" opacity=".3"/>
+<g class="fx fx-z" font-family="Barlow,sans-serif" font-weight="400" fill="#9db4d6"><text x="72" y="22" font-size="11">z</text><text x="76" y="16" font-size="13">z</text><text x="80" y="10" font-size="15">Z</text></g>
+<g class="fx fx-q"><text x="74" y="16" font-family="Barlow,sans-serif" font-size="20" fill="#e8843a">?</text></g>
+<g class="fx fx-s" fill="#facc15"><path d="M12 22 l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M86 14 l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+<g transform="translate(50 108) scale(${p.scale || 1}) translate(-50 -108)"><g class="who">
+<g class="fx fx-w" fill="#fff" stroke="#d8e2f0" stroke-width="1.5"><path class="wl" d="M32 70 Q8 56 4 70 Q10 74 6 80 Q14 82 12 88 Q24 90 32 82Z"/><path class="wr" d="M68 70 Q92 56 96 70 Q90 74 94 80 Q86 82 88 88 Q76 90 68 82Z"/></g>
+${r(36, 92, 11, 14, p.dark, 3)}${r(53, 92, 11, 14, p.dark, 3)}
+<g class="bod">${r(30, 62, 40, 34, p.fur, 6)}${chest}${bodyStripes}${bodyTortie}${bodyPatch}</g>
+<g class="al">${r(21, 64, 10, 24, p.fur, 4)}${r(21, 82, 10, 6, p.light, 3)}</g>
+<g class="ar">${r(69, 64, 10, 24, p.fur, 4)}${r(69, 82, 10, 6, p.light, 3)}</g>
+${collar}${bandana}
+<g class="head">${ears}${lynx}${tufts}${r(22, 14, 56, 50, p.fur, 10)}${cap}${lower}${tortie}${blaze}${stripes}${muzzle}${eye(31)}${eye(60)}${r(46, 46, 8, 5, p.nose, 2)}${r(45, 53, 10, 2.5, "#2a1d14", 1, "mo")}${tongue}</g>
+<g class="fx fx-lap">${r(24, 74, 52, 26, "#3f3f46", 4)}${r(27, 77, 46, 20, "#52525b", 3)}<circle cx="50" cy="87" r="4" fill="#e8843a"/>${r(18, 98, 64, 5, "#27272a", 2)}</g>
+<ellipse class="fx fx-h" cx="50" cy="-2" rx="17" ry="4.5" fill="none" stroke="#facc15" stroke-width="3"/>
+</g></g>
+<g class="fx fx-c" fill="#e9e6f5"><circle cx="30" cy="104" r="11"/><circle cx="50" cy="100" r="14"/><circle cx="70" cy="104" r="11"/><circle cx="16" cy="108" r="7"/><circle cx="84" cy="108" r="7"/><rect x="14" y="104" width="72" height="11" rx="5"/></g></svg>`;
+    };
+    const spot = (p, s) => `<div class="spot"><div class="fig">${pet(p, s)}</div><div class="name">${p.n}</div><div class="role">${p.role}</div></div>`;
+    const desync = (el, i) => el.querySelectorAll("*").forEach(e => { if (!e.style.animationDelay) e.style.animationDelay = `${-((i * .37) % 1.3).toFixed(2)}s`; });
+
+    const angels = PETS.filter(p => p.angel), crew = PETS.filter(p => !p.angel);
+    const A = document.getElementById("angels"), F = document.getElementById("floor");
+    A.innerHTML = angels.map(p => spot(p, "angel")).join("");
+    F.innerHTML = crew.map((p, i) => spot(p, START[i % START.length])).join("");
+    [...A.querySelectorAll(".pet"), ...F.querySelectorAll(".pet")].forEach(desync);
+
+    // A few stars, placed once.
+    const S = document.getElementById("stars");
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    S.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 90).toFixed(1)}%;opacity:${(.2 + rnd() * .6).toFixed(2)};animation-delay:-${(rnd() * 4).toFixed(1)}s"></i>`).join("");
+
+    // Every few seconds, one of the crew changes what they're doing.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => {
+        const figs = F.querySelectorAll(".fig"), k = Math.floor(Math.random() * figs.length);
+        figs[k].innerHTML = pet(crew[k], POSES[Math.floor(Math.random() * POSES.length)]);
+        desync(figs[k], k);
+      }, 3500);
+    }
+  }
+  </script>
+</body>
+</html>
