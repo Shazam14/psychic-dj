@@ -41,6 +41,8 @@
     .office { position: relative; padding: 48px clamp(12px, 4vw, 48px) 0; background: linear-gradient(var(--pre-dawn), var(--ember) 70%, #8a3a1e); text-align: center; border-bottom: 2px solid #b04825; }
     .office h2 { margin-bottom: 6px; }
     .office .note { color: var(--muted); font-size: 15px; }
+    .live { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .live span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 8px; vertical-align: 1px; animation: twinkle 2s ease-in-out infinite; }
     .floor { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; max-width: 1100px; margin: 28px auto 0; padding-bottom: 40px; }
     .spot { flex: 0 0 calc(100% / 7); display: grid; justify-items: center; gap: 4px; padding: 0 4px; }
     .spot svg { width: 100%; max-width: 132px; height: auto; overflow: visible; }
@@ -133,6 +135,7 @@
   <section class="office" aria-label="The office floor">
     <h2>On the floor</h2>
     <p class="note">Asleep, typing, stuck, celebrating. Like any office.</p>
+    <p class="live" id="live" hidden><span></span>Live from HQ: the ones with a job are showing what they are really doing.</p>
     <div class="floor" id="floor"></div>
   </section>
 
@@ -152,13 +155,13 @@
       { n: "Moses", role: "Guardian angel", angel: 1, lid: "#a8a29e", fur: "#2b2420", dark: "#16110f", light: "#3b322c", eye: "#c9da4a", nose: "#5a4440", ears: "cat", lynx: 1, tufts: 1 },
       { n: "Papa Shazam", role: "Papa", angel: 1, fur: "#e8862f", dark: "#b65a16", light: "#fbe8d2", eye: "#9aa83a", nose: "#f29aa3", ears: "cat", tufts: 1, stripes: 1, muzzle: 1, scale: 1.08 },
       { n: "Mama Khalee", role: "Mama", angel: 1, lid: "#a8a29e", fur: "#202026", dark: "#0f0f12", light: "#f7f5f0", eye: "#c6d84a", nose: "#f2a7b0", ears: "cat", blaze: 1, chest: 1, collar: 1 },
-      { n: "Kimchi", role: "Retriever", fur: "#d9a04a", dark: "#b57d2e", light: "#f1cf8f", eye: "#3a2412", nose: "#1d1612", ears: "dog", muzzle: 1, tongue: 1 },
-      { n: "Bluey", role: "Guardian", fur: "#f6f4ee", dark: "#dcd8cf", light: "#ffffff", eye: "#4f9be8", nose: "#f2a2ab", ears: "none", bandana: 1 },
-      { n: "Shadow", role: "Backend", fur: "#f5f1ea", dark: "#d9d2c6", light: "#ffffff", eye: "#b7c24a", nose: "#e9a0a8", ears: "cat", earC: "#3a2e27", tufts: 1, cap: "#3a2e27", capS: "#6e5646", backPatch: "#26211e", chest: 1 },
-      { n: "Goya", role: "Client care", lid: "#a8a29e", fur: "#3a2a22", dark: "#1e1612", light: "#c27a35", eye: "#d6a43a", nose: "#8a5a4a", ears: "cat", tufts: 1, tortie: 1 },
-      { n: "Sheldon", role: "Architect", fur: "#7f6c55", dark: "#2e251d", light: "#d9c9ae", eye: "#c7b24a", nose: "#c98a86", ears: "cat", stripes: 1, muzzle: 1 },
-      { n: "Kiwi", role: "Tester", fur: "#ede7dd", dark: "#bba892", light: "#ffffff", eye: "#7c6f4c", nose: "#e9a3a8", ears: "cat", tufts: 1, stripes: 1 },
-      { n: "Santa Cat", role: "Red team", lid: "#a8a29e", fur: "#5e4532", dark: "#2a1d15", light: "#c99559", eye: "#c9a13c", nose: "#9a6a5a", ears: "cat", tufts: 1, tortie: 1 },
+      { id: "kimchi", n: "Kimchi", role: "Retriever", fur: "#d9a04a", dark: "#b57d2e", light: "#f1cf8f", eye: "#3a2412", nose: "#1d1612", ears: "dog", muzzle: 1, tongue: 1 },
+      { id: "guardian", n: "Bluey", role: "Guardian", fur: "#f6f4ee", dark: "#dcd8cf", light: "#ffffff", eye: "#4f9be8", nose: "#f2a2ab", ears: "none", bandana: 1 },
+      { id: "be", n: "Shadow", role: "Backend", fur: "#f5f1ea", dark: "#d9d2c6", light: "#ffffff", eye: "#b7c24a", nose: "#e9a0a8", ears: "cat", earC: "#3a2e27", tufts: 1, cap: "#3a2e27", capS: "#6e5646", backPatch: "#26211e", chest: 1 },
+      { id: "goya", n: "Goya", role: "Client care", lid: "#a8a29e", fur: "#3a2a22", dark: "#1e1612", light: "#c27a35", eye: "#d6a43a", nose: "#8a5a4a", ears: "cat", tufts: 1, tortie: 1 },
+      { id: "sa", n: "Sheldon", role: "Architect", fur: "#7f6c55", dark: "#2e251d", light: "#d9c9ae", eye: "#c7b24a", nose: "#c98a86", ears: "cat", stripes: 1, muzzle: 1 },
+      { id: "tester", n: "Kiwi", role: "Tester", fur: "#ede7dd", dark: "#bba892", light: "#ffffff", eye: "#7c6f4c", nose: "#e9a3a8", ears: "cat", tufts: 1, stripes: 1 },
+      { id: "santa", n: "Santa Cat", role: "Red team", lid: "#a8a29e", fur: "#5e4532", dark: "#2a1d15", light: "#c99559", eye: "#c9a13c", nose: "#9a6a5a", ears: "cat", tufts: 1, tortie: 1 },
       { n: "Sitti", role: "Crew", fur: "#e7b47d", dark: "#c88a4e", light: "#f7e2c6", eye: "#b6a83a", nose: "#ee9fa4", ears: "cat", stripes: 1, muzzle: 1, scale: .92 },
       { n: "Mini Me", role: "Crew", lid: "#a8a29e", fur: "#1b1b20", dark: "#0c0c0e", light: "#2d2d35", eye: "#e3b53a", nose: "#3b3036", ears: "cat", tufts: 1 },
       { n: "Rumi", role: "Crew", lid: "#a8a29e", fur: "#1f1f24", dark: "#121215", light: "#f7f5f0", eye: "#9fc23a", nose: "#f2a7b0", ears: "cat", lower: 1, chest: 1 },
@@ -223,12 +226,34 @@ ${collar}${bandana}
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     S.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 90).toFixed(1)}%;opacity:${(.2 + rnd() * .6).toFixed(2)};animation-delay:-${(rnd() * 4).toFixed(1)}s"></i>`).join("");
 
-    // Every few seconds, one of the crew changes what they're doing.
+    // Live poses from HQ: one public window that returns only { agentId: pose }.
+    // Pets with a job follow the real board; the rest (and everyone, if HQ can't
+    // be reached) drift between poses for fun.
+    const LIVE_URL = "https://charliesagents.vercel.app/api/public/office";
+    const VALID = new Set(["sleep", "work", "stuck", "ship", "talk"]);
+    const live = {};
+    const setPose = (k, s) => { const fig = F.querySelectorAll(".fig")[k]; fig.innerHTML = pet(crew[k], s); desync(fig, k); };
+    const pull = async () => {
+      try {
+        const res = await fetch(LIVE_URL);
+        if (!res.ok) return;
+        const poses = ((await res.json()) || {}).poses || {};
+        crew.forEach((p, k) => {
+          const s = p.id && poses[p.id];
+          if (VALID.has(s) && live[p.id] !== s) { live[p.id] = s; setPose(k, s); }
+        });
+        document.getElementById("live").hidden = !Object.keys(live).length;
+      } catch (e) { /* HQ unreachable: keep drifting */ }
+    };
+    pull();
+    setInterval(pull, 60000);
+
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setInterval(() => {
-        const figs = F.querySelectorAll(".fig"), k = Math.floor(Math.random() * figs.length);
-        figs[k].innerHTML = pet(crew[k], POSES[Math.floor(Math.random() * POSES.length)]);
-        desync(figs[k], k);
+        const free = crew.map((p, k) => k).filter(k => !(crew[k].id && live[crew[k].id]));
+        if (!free.length) return;
+        const k = free[Math.floor(Math.random() * free.length)];
+        setPose(k, POSES[Math.floor(Math.random() * POSES.length)]);
       }, 3500);
     }
   }
